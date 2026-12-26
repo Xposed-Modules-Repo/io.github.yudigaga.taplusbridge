@@ -1,14 +1,15 @@
 # taplusbridge
 
-传送门 4.1.3 / 40013、5.1.5 / 50015 的 libxposed API 102 模块。当前正式版 **0.15.71 / 103**。
+传送门 4.1.3 / 40013、5.1.5 / 50015 的 libxposed API 102 模块。本版 **0.16.2 / 114**。
 
-[下载最新版](https://github.com/Xposed-Modules-Repo/io.github.yudigaga.taplusbridge/releases/latest) · [使用指南](https://github.com/yudigaga/TaplusBridge/blob/main/docs/usage.md) · [本次更新](https://github.com/yudigaga/TaplusBridge/blob/main/docs/release-notes-0.15.71-release.md)
+[下载最新版](https://github.com/Xposed-Modules-Repo/io.github.yudigaga.taplusbridge/releases/latest) · [使用指南](https://github.com/yudigaga/TaplusBridge/blob/main/docs/usage.md) · [本次更新](https://github.com/yudigaga/TaplusBridge/blob/main/docs/release-notes-0.16.2-release.md)
 
-本版签名与旧正式版不同。从旧签名版本（如 0.15.53）升级前，请先在「规则 → 规则管理 → 导出手动规则」备份自定义规则，并记录需要恢复的其他设置。卸载旧版后安装新版，再重新启用 LSPosed 作用域、完成授权并重启。规则文件只包含手动规则。已安装同签名 r18／r19 测试版的用户可覆盖升级。
+0.15.71 和同签名的 0.16.2-test（113）可直接覆盖安装。更新后请重启手机，并在「概览 → 运行与授权」核对系统配置同步状态。从旧签名版本（如 0.15.53）升级前，请先在「规则 → 规则管理 → 导出手动规则」备份自定义规则，并记录需要恢复的其他设置。卸载旧版后安装新版，再重新启用 LSPosed 作用域、完成授权并重启。旧版导出的规则文件只包含手动规则。
 
 ## 功能
 
 - 按域名、网址或 magnet / ed2k 协议规则交给目标应用，支持 Root / Shizuku 解冻目标。
+- 支持系统分享接收文本链接、追踪参数清理、分应用识别策略及规则和设置的本地管理。
 - 长按识别、截图兜底、补充取链与四方向拖动；拖动后的动作复用本轮内容和有效链接。
 - 识别结果卡片支持系统小窗打开，可互换单击／长按手势，并设置初始大小和位置。
 - Google Lens 同图会话识图、独立浏览器设置、本机翻译应用或 AI 替换翻译。
@@ -27,11 +28,14 @@
 
 ## 本次更新
 
-0.15.71 在「识别 → 识别结果小窗」提供卡片打开设置。默认单击普通打开、长按小窗打开，保存互换后改为单击小窗、长按普通打开。系统小窗需要 Android 11 及以上。
+- 支持通过系统分享接收纯文本，识别网页、磁力和电驴链接；改进正文、评论、卡片及页面结构中的链接识别，并提供可配置的追踪参数清理。
+- 规则页的应用卡片可一次删除该目标的全部手动规则，确认前显示条数，在线规则和应用开关保留；导入手动规则可预览新增、重复和冲突项。
+- 新增分应用 OCR、补点和两段延迟设置，以及快速、标准和自定义计时。规则管理支持本地备份及恢复，备份不含翻译接口地址与密钥、解冻授权、在线缓存或诊断记录。
+- 优化多链接预览和拖动绘制，同一次有效会话内旋转或调整分屏可保留分组和勾选；最近一次识别诊断显示通道、耗时、链接数量和结果，不保存正文、图片、坐标或完整网址。
 
-宽度、高度、左边位置和顶部位置按屏幕像素调节。蓝框在设置弹窗上方实时显示请求范围，松手 3 秒隐藏。实际小窗仍由系统调整。卡片保留原链接及目标应用，普通打开和解冻续开沿用现有流程。从 r19 升级时，旧百分比预设使用新的像素默认值，互换选项保留。
+补点可能在松手后点击原位置，请仅对确定会打开链接的内容使用。
 
-本版归档包含 127 项定向测试通过，Release lint 为 0 错误、33 条警告。R8、APK v2 签名及 16 KiB 对齐通过。这些结果属于本地验证，实际 ROM 的窗口尺寸、位置、任务复用及 Root／Shizuku 解冻仍待真机核验。[本版更新与验证说明](https://github.com/yudigaga/TaplusBridge/blob/main/docs/release-notes-0.15.71-release.md)
+正式版归档包含 2,124 项 Android 本地测试和 73 项 Python 检查通过，Release lint 为 0 错误、33 条警告；两版宿主静态检查、R8、APK v2 签名及 16 KiB 对齐通过。实际宿主、ROM 窗口与触摸交接、Root／Shizuku 和第三方应用接收结果仍待设备验证。[本版更新说明](https://github.com/yudigaga/TaplusBridge/blob/main/docs/release-notes-0.16.2-release.md)
 
 ## 项目文档
 
